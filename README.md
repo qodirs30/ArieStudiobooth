@@ -1,40 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/pages/api-reference/create-next-app).
+# 📸 ArieSTudiobooth
 
-## Getting Started
+**ArieSTudiobooth** is a modern, highly interactive, and fully customizable web-based digital photobooth application built with Next.js, React, and HTML5 Canvas. It allows users to take photos, apply real-time camera filters, customize frames with draggable stickers and text, and export the final result in various formats (JPG, PDF, GIF, ZIP).
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **📸 Real-time Camera with Filters**: Built-in camera support with countdown timers, burst capture mode (Live Photo), and real-time visual CSS filters (Grayscale, Sepia, Invert, Brightness).
+- **🖼️ Dynamic Layouts**: Multiple grid and strip layouts available. Includes a "Studio Mode" for custom user-uploaded backgrounds.
+- **🎨 Advanced Canvas Editor**: 
+  - **Draggable & Resizable Elements**: Upload PNG stickers and logos, or add custom text. Click and drag to move them around, and scale them precisely.
+  - **Photo Shapes**: Choose between Sharp, Rounded, or Circle/Oval photo edges.
+  - **Typography**: Multiple aesthetic Google Fonts available (Inter, Pacifico, Playfair Display, Caveat).
+- **💾 Comprehensive Exports**:
+  - **JPG**: Download the static final composite.
+  - **PDF**: Print-ready format.
+  - **GIF**: Combines the burst photos into a looping "Live Photo" animation inside your custom frame.
+  - **ZIP**: Download the final composite alongside all raw photos in one archive.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+---
 
-[API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## 🛠️ Tech Stack
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/pages/building-your-application/routing/api-routes) instead of React pages.
+- **Framework**: [Next.js](https://nextjs.org/) (React)
+- **Styling**: [Tailwind CSS](https://tailwindcss.com/) & Framer Motion (Animations)
+- **Image Manipulation**: HTML5 Canvas API
+- **Utilities**: `file-saver`, `jszip`, `jspdf`, `gif.js`
 
-This project uses [`next/font`](https://nextjs.org/docs/pages/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🚀 Getting Started (Local Development)
 
-To learn more about Next.js, take a look at the following resources:
+Follow these steps to run the project locally on your machine:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn-pages-router) - an interactive Next.js tutorial.
+1. **Clone the repository** (if applicable) or download the source code.
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+3. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
+4. **Open your browser**:
+   Navigate to [http://localhost:3000](http://localhost:3000) to see the application running.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 📖 User Workflow (How to Use)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 1. Select a Layout
+On the home page, click **"Start Photobooth"**. You will be presented with various layout options (e.g., 2x6 Strip, 4x6 Grid). 
+- Choose a predefined layout, or select **"Studio Mode (Custom)"** if you want to upload your own background later.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+### 2. Capture Photos
+- **Camera Mode**: Select a timer (3s, 5s, 8s) and apply a real-time color filter at the bottom. Click the capture button. The camera will take a rapid "burst" of 5 frames (Live Photo).
+- **Upload Mode**: Alternatively, upload existing photos from your device gallery.
+- **Retake/Delete**: You can remove a specific captured photo by clicking the red "X" on its thumbnail.
+
+### 3. Customize Your Photo (Editor)
+Once all poses are filled, click **Finish** to enter the Canvas Editor:
+- **Photo Shape**: Change the inner photo edges (Sharp, Rounded, Circle).
+- **Background**: Change the solid background color, or if you chose *Studio Mode*, upload your own custom background PNG and zoom/scale it.
+- **Stickers & Logos**: Upload PNG stickers/logos. Click them on the canvas to activate them, then drag them around or resize them using the controls in the sidebar.
+- **Custom Text**: Add text, change its color, and select aesthetic fonts. The text is also fully draggable!
+
+### 4. Export & Download
+Click on the export buttons below the editor to get your result:
+- **JPG**: Standard image format.
+- **PDF**: Ready-to-print document.
+- **GIF**: Generates a moving Live Photo using the burst frames captured by the camera.
+- **ZIP**: Archives everything into a single downloadable file.
+
+---
+
+## 🌐 Deployment (Netlify / Vercel)
+
+This application is fully compatible with modern static hosting platforms like Netlify or Vercel.
+
+**To deploy to Netlify:**
+1. Push your code to a GitHub repository.
+2. Connect the repository to your Netlify dashboard.
+3. Use the following build settings:
+   - **Build command**: `npm run build`
+   - **Publish directory**: `.next`
+4. Deploy!
+
+*(Note: The project contains an `eslint.config.mjs` that ignores the `public` directory to ensure third-party worker scripts do not fail the strict production build).*
+
+---
+
+Enjoy your ultimate digital photobooth experience! 📸✨

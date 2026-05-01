@@ -4,10 +4,10 @@ import { LayoutType, layouts } from './layoutData';
 interface BoothContextType {
   selectedLayout: LayoutType | null;
   setSelectedLayout: (layout: LayoutType | null) => void;
-  capturedPhotos: string[];
-  setCapturedPhotos: (photos: string[]) => void;
-  addCapturedPhoto: (photo: string) => void;
-  removeLastPhoto: () => void;
+  capturedPhotos: string[][];
+  setCapturedPhotos: (photos: string[][]) => void;
+  addCapturedPhoto: (photo: string[]) => void;
+  removePhotoAtIndex: (index: number) => void;
   clearPhotos: () => void;
 }
 
@@ -15,14 +15,14 @@ const BoothContext = createContext<BoothContextType | undefined>(undefined);
 
 export const BoothProvider = ({ children }: { children: ReactNode }) => {
   const [selectedLayout, setSelectedLayout] = useState<LayoutType | null>(null);
-  const [capturedPhotos, setCapturedPhotos] = useState<string[]>([]);
+  const [capturedPhotos, setCapturedPhotos] = useState<string[][]>([]);
 
-  const addCapturedPhoto = (photo: string) => {
+  const addCapturedPhoto = (photo: string[]) => {
     setCapturedPhotos((prev) => [...prev, photo]);
   };
 
-  const removeLastPhoto = () => {
-    setCapturedPhotos((prev) => prev.slice(0, -1));
+  const removePhotoAtIndex = (index: number) => {
+    setCapturedPhotos((prev) => prev.filter((_, i) => i !== index));
   };
 
   const clearPhotos = () => {
@@ -37,7 +37,7 @@ export const BoothProvider = ({ children }: { children: ReactNode }) => {
         capturedPhotos,
         setCapturedPhotos,
         addCapturedPhoto,
-        removeLastPhoto,
+        removePhotoAtIndex,
         clearPhotos,
       }}
     >
